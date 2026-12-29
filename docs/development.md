@@ -31,11 +31,11 @@ Actions → Single HTML release → Run workflow から実行するとビルド�
 
 ## GitHub Pages（任意）
 
-自動デプロイは無効です。サイトを公開するときだけ Settings → Pages で GitHub Actions を選び、Actions → GitHub Pages → Run workflow を main で実行します。
+自動デプロイは無効です。サイトを公開するときだけ Settings → Pages で GitHub Actions を選び、Actions → GitHub Pages → Run workflow を develop で実行します。
 
 ## 本家の更新
 
-本家を `upstream`、このリポジトリを `origin` として管理します。変更を確認してから main へ取り込みます。
+本家を `upstream`、このリポジトリを `origin` として管理します。変更を確認してから develop へ取り込みます。
 
 ```sh
 git fetch upstream
@@ -43,4 +43,4 @@ git log --oneline HEAD..upstream/develop
 git merge upstream/develop
 ```
 
-[本家の README](../README.upstream.md) と [本家用のワークフロー](upstream-workflows/) は参考用です。main の Actions はブラウザ版専用です。本家のサーバー向けワークフローがマージで再追加されていないか確認してください。
+[本家の README](../README.upstream.md) と [本家用のワークフロー](upstream-workflows/) は参考用です。develop の Actions はブラウザ版専用です。本家のサーバー向けワークフローがマージで再追加されていないか確認してください。
