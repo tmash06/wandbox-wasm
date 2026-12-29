@@ -1,3 +1,4 @@
+import {localFlags} from "~/utils/localOptions";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ClangdWorkerState, wandboxSlice } from "~/features/slice";
 import { AppState, useAppDispatch } from "~/store";
@@ -18,70 +19,8 @@ interface ClangdWorkerProps {
   currentSwitches: { [name: string]: string | boolean };
 }
 
-export const COMPILE_ARGS = [
-  "-xc++",
-  "-std=c++2b",
-  "-pedantic-errors",
-  "-Wall",
-];
-
-function switchesToOptions(currentSwitches: { [name: string]: string | boolean }) {
-  const args: string[] = []
-  if (currentSwitches["warning"]) {
-    args.push("-Wall", "-Wextra");
-  }
-  switch (currentSwitches["std-cxx"]) {
-    case "gnu++2b":
-      args.push("-std=c++2b");
-      break;
-    case "c++2b":
-      args.push("-std=c++2b");
-      break;
-    case "gnu++2a":
-      args.push("-std=c++2a");
-      break;
-    case "c++2a":
-      args.push("-std=c++2a");
-      break;
-    case "gnu++17":
-      args.push("-std=c++17");
-      break;
-    case "c++17":
-      args.push("-std=c++17");
-      break;
-    case "gnu++14":
-      args.push("-std=c++14");
-      break;
-    case "c++14":
-      args.push("-std=c++14");
-      break;
-    case "gnu++11":
-      args.push("-std=c++11");
-      break;
-    case "c++11":
-      args.push("-std=c++11");
-      break;
-    case "gnu++03":
-      args.push("-std=c++03");
-      break;
-    case "c++03":
-      args.push("-std=c++03");
-      break;
-  }
-  switch (currentSwitches["cpp-pedantic"]) {
-    case "cpp-pedantic-errors":
-      args.push("-pedantic-errors");
-      break;
-    case "cpp-pedantic":
-      args.push("-pedantic-errors");
-      break;
-  }
-  args.push("-isystem/usr/local/include/wandbox");
-  args.push("-I/usr/local/include/wandbox/hpplib");
-  // mmap を使ってるプロジェクトをコンパイルするために必要
-  args.push("-D_WASI_EMULATED_MMAN");
-
-  return args;
+function switchesToOptions(currentSwitches: Record<string,string|boolean>) {
+  return ["-xc++", ...localFlags(currentSwitches).filter(flag => flag !== "-v")];
 }
 
 function getDifference<T>(x: T[], y: T[]): { add: T[]; remove: T[] } {
@@ -94,6 +33,22 @@ function getDifference<T>(x: T[], y: T[]): { add: T[]; remove: T[] } {
   return { add, remove };
 }
 
+function unavailableReason() {
+  if (!window.crossOriginIsolated) {
+    if (location.protocol === "file:") return "ファイルを直接開くと、clangd が必要とする共有メモリを有効にできません。COOP・COEP を設定した HTTPS または localhost で開いてください。";
+    if (!window.isSecureContext) return "安全な接続が必要です。HTTPS または localhost で開いてください。";
+    return "クロスオリジン分離が無効です。配信元の COOP・COEP ヘッダーと、埋め込み時の権限設定を確認してください。";
+  }
+  if (typeof SharedArrayBuffer === "undefined") return "このブラウザでは共有メモリ（SharedArrayBuffer）が無効です。";
+  if (typeof Worker === "undefined" || typeof DecompressionStream === "undefined") return "このブラウザは Worker または gzip 展開に対応していません。";
+  try {
+    new WebAssembly.Memory({initial:1, maximum:1, shared:true});
+  } catch {
+    return "このブラウザでは WebAssembly の共有メモリを確保できません。";
+  }
+  return "";
+}
+const reason = unavailableReason();
 const ClangdWorker: React.FC<ClangdWorkerProps> = ({ clangdWorker, clangdWorkerState, clangdWorkerStatus, clangdClient, clangdServer, currentSwitches }): React.ReactElement => {
   const dispatch = useAppDispatch();
   const actions = wandboxSlice.actions;
@@ -112,40 +67,28 @@ const ClangdWorker: React.FC<ClangdWorkerProps> = ({ clangdWorker, clangdWorkerS
 
     const server = new ClangdServer();
     server.onReady = (worker) => {
-      dispatch(actions.setClangdWorkerStatus("[clangd] Ready"));
+      dispatch(actions.setClangdWorkerStatus("clangd · 補完有効（Ctrl + Space）"));
       dispatch(actions.setClangdWorker(worker));
       dispatch(actions.setClangdWorkerState("ready"));
     };
     server.onProgress = (value, max) => {
       if (value !== max) {
-        dispatch(actions.setClangdWorkerStatus("[clangd] Downloading... " + Math.floor((value / max) * 100) + " %"));
+        dispatch(actions.setClangdWorkerStatus("clangd 読み込み中 " + Math.floor((value / max) * 100) + " %"));
       } else {
-        dispatch(actions.setClangdWorkerStatus("[clangd] Starting..."));
+        dispatch(actions.setClangdWorkerStatus("clangd 起動中…"));
       }
     };
     server.onError = (error) => {
       // dispatch(actions.setClangdWorkerStatus("[clangd] Error"));
       // dispatch(actions.setClangdWorkerState("error"));
       console.error(error);
-      dispatch(actions.setClangdWorkerStatus("[clangd] Restarting..."));
+      server.worker?.terminate(); dispatch(actions.setClangdWorkerStatus("コード補完を利用できません。clangd の起動エラー: " + String(error || "Worker を起動できません")));
       dispatch(actions.setClangdWorkerState("error"));
     };
-    server.start('file:///home/web_user/', switchesToOptions(currentSwitches));
+    dispatch(actions.setClangdWorkerStatus("clangd を準備中…"));
+    server.start('file:///home/web_user/', switchesToOptions(currentSwitches)).catch(server.onError);
     dispatch(actions.setClangdServer(server));
   }, [currentSwitches]);
-
-  // エラーが起きたら再起動する
-  useEffect(() => {
-    if (clangdWorkerState !== "error" || clangdServer === null) {
-      return;
-    }
-    clangdClient?.close();
-    clangdWorker?.terminate();
-    dispatch(actions.setClangdWorkerState("initial"));
-    dispatch(actions.setClangdWorker(null));
-    dispatch(actions.setClangdClient(null));
-    clangdServer.start('file:///home/web_user/', switchesToOptions(currentSwitches));
-  }, [clangdWorkerState, clangdClient, clangdWorker, clangdServer, currentSwitches]);
 
   useEffect(() => {
     if (clangdServer === null || clangdClient === null) {
@@ -181,13 +124,13 @@ const ClangdWorker: React.FC<ClangdWorkerProps> = ({ clangdWorker, clangdWorkerS
 
   const unloadClangdWorker = useCallback(() => {
     clangdClient?.close();
-    clangdWorker?.terminate();
+    clangdServer?.worker?.terminate();
     dispatch(actions.setClangdWorker(null));
     dispatch(actions.setClangdClient(null));
     dispatch(actions.setClangdServer(null));
     dispatch(actions.setClangdWorkerState("initial"));
-    dispatch(actions.setClangdWorkerStatus("[clangd] Unloaded"));
-  }, [clangdClient, clangdWorker]);
+    dispatch(actions.setClangdWorkerStatus(""));
+  }, [clangdClient, clangdWorker, clangdServer]);
 
   useEffect(() => {
     if (clangdWorker === null) {
@@ -205,11 +148,14 @@ const ClangdWorker: React.FC<ClangdWorkerProps> = ({ clangdWorker, clangdWorkerS
     dispatch(actions.setClangdClient(client));
   }, [clangdWorker]);
 
+  if (reason) return <div role="status" className="small text-muted p-8px border rounded">
+    <strong>コード補完は利用できません。</strong> {reason}
+  </div>;
   return (
-    <div className="d-flex flex-row justify-content-end gap-8px mt-4px">
-      <p>{clangdWorkerStatus}</p>
-      <Button hidden={clangdWorkerState !== "initial"} onClick={loadClangdWorker}>Enable LSP</Button>
-      <Button hidden={clangdWorkerState === "initial" || clangdWorkerState === "loading"} variant="danger" onClick={unloadClangdWorker}>Disable LSP</Button>
+    <div className="d-flex flex-row align-items-center flex-wrap justify-content-end gap-8px mt-4px small text-muted">
+      <span role="status">{clangdWorkerStatus}</span>
+      <Button hidden={clangdWorkerState !== "initial"} onClick={loadClangdWorker} size="sm" variant="outline-primary">コード補完を有効化</Button>
+      <Button hidden={clangdWorkerState === "initial" || clangdWorkerState === "loading"} size="sm" variant="outline-secondary" onClick={unloadClangdWorker}>{clangdWorkerState === "error" ? "リセット" : "補完をオフ"}</Button>
     </div>
   );
 }

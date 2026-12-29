@@ -53,7 +53,6 @@ import type {
 } from "@codemirror/autocomplete";
 import { Extension, Text } from "@codemirror/state";
 import type { PluginValue, ViewUpdate } from "@codemirror/view";
-import * as marked from "marked";
 import { MessageConnection } from 'vscode-jsonrpc/browser';
 
 const timeout = 10000;
@@ -145,7 +144,7 @@ export class LanguageServerClient {
         textDocument: {
           hover: {
             dynamicRegistration: true,
-            contentFormat: ["markdown", "plaintext"],
+            contentFormat: ["plaintext"],
           },
           moniker: {},
           synchronization: {
@@ -159,7 +158,7 @@ export class LanguageServerClient {
             completionItem: {
               snippetSupport: false,
               commitCharactersSupport: true,
-              documentationFormat: ["markdown", "plaintext"],
+              documentationFormat: ["plaintext"],
               deprecatedSupport: false,
               preselectSupport: false,
             },
@@ -168,7 +167,7 @@ export class LanguageServerClient {
           signatureHelp: {
             dynamicRegistration: true,
             signatureInformation: {
-              documentationFormat: ["markdown", "plaintext"],
+              documentationFormat: ["plaintext"],
             },
             parameterInformation: {
               labelOffsetSupport: true,
@@ -302,7 +301,7 @@ class LanguageServerPlugin implements PluginValue {
 
   private lastSentDocumentText: string = "";
 
-  constructor(private view: EditorView, private allowHTMLContent: boolean) {
+  constructor(private view: EditorView) {
     this.client = this.view.state.facet(client);
     this.documentUri = this.view.state.facet(documentUri);
     this.languageId = this.view.state.facet(languageId);
@@ -389,13 +388,7 @@ class LanguageServerPlugin implements PluginValue {
       end = posToOffset(view.state.doc, range.end);
     }
     if (pos === null) { return null; }
-    const dom = document.createElement("div");
-    dom.classList.add("documentation");
-    if (this.allowHTMLContent) {
-      dom.innerHTML = formatContents(contents);
-    } else {
-      dom.textContent = formatContents(contents);
-    }
+    const dom = documentationElement(contents);
     return {
       pos,
       end,
@@ -509,13 +502,7 @@ class LanguageServerPlugin implements PluginValue {
           type: kind && CompletionItemKindMap[kind].toLowerCase(),
         };
         if (documentation) {
-          const contents = formatContents(documentation);
-          completion.info = () => {
-            const dom = document.createElement("div");
-            dom.classList.add("documentation");
-            dom.innerHTML = contents;
-            return dom;
-          };
+          completion.info = () => documentationElement(documentation);
         }
         return completion;
       },
@@ -565,9 +552,7 @@ class LanguageServerPlugin implements PluginValue {
         const e3 = document.createElement("div");
         const e3a = document.createElement("div");
         const e3b = document.createElement("hr");
-        const e3c = document.createElement("div");
         const e3d = document.createElement("hr");
-        const e3e = document.createElement("div");
         e.appendChild(e1);
         e.appendChild(e2);
         e.appendChild(e3);
@@ -585,26 +570,16 @@ class LanguageServerPlugin implements PluginValue {
         e.style.cssText = "max-width: 500px;";
         e1.classList.add("flex-column", "align-items-center", "px-2px", "flex-grow-1");
         e1a.classList.add("flex", "justify-content-center");
-        // bi bi-chevron-up
-        e1a.innerHTML = String.raw`
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-up" viewBox="0 0 16 16">
-              <path fill-rule="evenodd" d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708z"/>
-            </svg>`
+        e1a.appendChild(chevron("up"));
         e1b.style.cssText = "margin-top: -4px; margin-bottom: -4px;";
         e1c.classList.add("flex", "justify-content-center");
-        // bi bi-chevron-down
-        e1c.innerHTML = String.raw`
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16">
-              <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
-            </svg>`
+        e1c.appendChild(chevron("down"));
         e2.classList.add("border-left", "h-100");
         e3.classList.add("flex-column", "px-2px", "align-self-start", "flex-grow-1");
         e3.style.cssText = "border-left: 1px solid #bbb";
         e3a.classList.add("py-4px", "lh-sm");
         e3b.classList.add("m-0");
-        e3c.classList.add("py-4px", "lh-sm", "text-break");
         e3d.classList.add("m-0");
-        e3e.classList.add("py-4px", "lh-sm", "text-break");
 
         e1a.onclick = () => {
           if (this.activeSignatureHelp === null) { return; }
@@ -626,7 +601,7 @@ class LanguageServerPlugin implements PluginValue {
         };
 
         const signature = signatureHelp.signatures[this.activeSignature || 0];
-        const parameter = signature.parameters === undefined || signature.parameters.length == 0 ? null : signature.parameters[signatureHelp.activeParameter || 0];
+        const parameter = signature.parameters?.[signatureHelp.activeParameter ?? 0] ?? null;
         e1b.textContent = ((this.activeSignature || 0) + 1) + "/" + signatureHelp.signatures.length;
         const paramLabel = parameter === null ? null : typeof parameter.label === "string" ? parameter.label : signature.label.substring(parameter.label[0], parameter.label[1]);
         const index = paramLabel === null ? -1 : signature.label.indexOf(paramLabel);
@@ -653,12 +628,14 @@ class LanguageServerPlugin implements PluginValue {
           }
         }
         if (parameter !== null && parameter.documentation !== undefined) {
-          e3c.innerHTML = formatContents(parameter.documentation);
+          const e3c = documentationElement(parameter.documentation);
+          e3c.classList.add("py-4px", "lh-sm", "text-break");
           e3.appendChild(e3b);
           e3.appendChild(e3c);
         }
         if (signature.documentation !== undefined) {
-          e3e.innerHTML = formatContents(signature.documentation);
+          const e3e = documentationElement(signature.documentation);
+          e3e.classList.add("py-4px", "lh-sm", "text-break");
           e3.appendChild(e3d);
           e3.appendChild(e3e);
         }
@@ -690,11 +667,12 @@ class LanguageServerPlugin implements PluginValue {
       },
     });
     this.activeSignatureHelp = result;
-    if (result.signatures.length === 0) {
+    if (!result?.signatures?.length) {
       return { tooltip: null };
     }
     this.signatureHelpOpened = true;
-    this.activeSignature = result.activeSignature || 0;
+    const index = result.activeSignature ?? 0;
+    this.activeSignature = Number.isInteger(index) && result.signatures[index] ? index : 0;
 
     return {
       tooltip: this.createSignatureHelpTooltip(offset, result),
@@ -832,7 +810,6 @@ interface LanguageServerOptions {
   client: LanguageServerClient;
   documentUri: string;
   languageId: string;
-  allowHTMLContent: boolean;
 }
 
 export function createLanguageServerExtension(options: LanguageServerOptions) {
@@ -842,7 +819,7 @@ export function createLanguageServerExtension(options: LanguageServerOptions) {
     client.of(options.client),
     documentUri.of(options.documentUri),
     languageId.of(options.languageId),
-    ViewPlugin.define((view) => (plugin = new LanguageServerPlugin(view, options.allowHTMLContent))),
+    ViewPlugin.define((view) => (plugin = new LanguageServerPlugin(view))),
     hoverTooltip(
       (view, pos) =>
         plugin?.requestHoverTooltip(
@@ -870,7 +847,7 @@ export function createLanguageServerExtension(options: LanguageServerOptions) {
             trigChar = line.text[pos - line.from - 1];
           }
           if (
-            trigKind === CompletionTriggerKind.Invoked &&
+            !explicit && trigKind === CompletionTriggerKind.Invoked &&
             !context.matchBefore(/\w+$/)
           ) {
             return null;
@@ -937,20 +914,34 @@ function offsetToPos(doc: Text, offset: number) {
   };
 }
 
-function formatContents(
+function chevron(direction: "up" | "down") {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("width", "16");
+  svg.setAttribute("height", "16");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.classList.add("bi", "bi-chevron-" + direction);
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", "M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708z");
+  if (direction === "down") path.setAttribute("transform", "rotate(180 8 8)");
+  svg.appendChild(path);
+  return svg;
+}
+
+// Shared C++ comments can appear in any LSP response. Even a server that
+// ignores our plaintext preference must never be able to supply DOM markup.
+function documentationElement(
   contents: LSP.MarkupContent | LSP.MarkedString | LSP.MarkedString[],
-): string {
-  if (isLSPMarkupContent(contents)) {
-    let value = contents.value;
-    if (contents.kind === "markdown") {
-      value = marked.parse(value, { async: false });
-    }
-    return value;
-  } else if (Array.isArray(contents)) {
-    return contents.map((c) => formatContents(c) + "\n\n").join("");
-  } else if (typeof contents === "string") {
-    return contents;
-  }
+): HTMLDivElement {
+  const dom = document.createElement("div");
+  dom.classList.add("documentation");
+  const parts = Array.isArray(contents) ? contents : [contents];
+  dom.textContent = parts.map(part => {
+    if (typeof part === "string") return part;
+    return typeof part?.value === "string" ? part.value : "";
+  }).join("\n\n");
+  return dom;
 }
 
 function toSet(chars: Set<string>) {
@@ -982,10 +973,4 @@ function prefixMatch(items: LSP.CompletionItem[]) {
 
 function isLSPTextEdit(textEdit?: LSP.TextEdit | LSP.InsertReplaceEdit): textEdit is LSP.TextEdit {
   return (textEdit as LSP.TextEdit)?.range !== undefined;
-}
-
-function isLSPMarkupContent(
-  contents: LSP.MarkupContent | LSP.MarkedString | LSP.MarkedString[],
-): contents is LSP.MarkupContent {
-  return (contents as LSP.MarkupContent).kind !== undefined;
 }

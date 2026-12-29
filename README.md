@@ -1,52 +1,34 @@
-# Wandbox
+# Wandbox WASM
 
-[Wandbox](https://wandbox.org/) はオンラインコンパイラサービスです。 
+WASM によってブラウザ単独で動作する Wandbox の実験的な実装です。\
+C++ のみ対応しています。
 
-API からもアクセスできます。 [API.md](/kennel/API.md)
+## 本家 Wandbox との違い
 
-## 好きなエディタから Wandbox を実行する
+| 項目 | Wandbox WASM での対応 |
+|---|---|
+| 言語・コンパイラ | C++ と Clang 22（`@yowasp/clang`）の組み合わせに固定しています。GCC、別バージョンの Clang、ほかの言語は選べません。C++ の規格は変更でき、既定は `-std=gnu++2b` です。 |
+| 実行環境 | `clang++` が生成した `main.wasm` をブラウザ内の WASI 環境で実行します。PC 上のファイルや環境変数にはアクセスできず、OS 固有の API やネイティブ向けライブラリに依存するコードはそのままでは動きません。 |
+| ライブラリ・補完 | 実行用に Boost は同梱していません。clangd の補完用ヘッダーとコンパイラが使うヘッダーは異なるため、補完候補に出てもコンパイルできない場合があります。 |
+| 最適化 | `Optimization` を有効にすると `-O2 -fno-exceptions` が付きます。例外処理を使うコードはこの設定でコンパイルできない場合があります。 |
+| 複数ファイル | `main.cpp` と同じ階層にヘッダーや追加のソースを置けます。`.cpp`、`.cc`、`.cxx` は一緒にコンパイルします。サブディレクトリには対応していません。 |
+| 入出力・制限 | 標準入力は実行前にまとめて指定します。対話入力はできません。上限はコンパイル 90 秒、実行 5 秒、コンパイラのメッセージと標準出力・標準エラーの合計 64 KiB です。 |
+| ログイン・履歴・API | GitHub ログインやアカウント間の同期はありません。履歴は使用中のブラウザに保存します。本家のコンパイル API は提供していません。 |
 
-Vim: https://github.com/rhysd/wandbox-vim
+### コードの共有
 
-Emacs: https://github.com/kosh04/emacs-wandbox
+本家のサーバーに保存する代わりに、ソース、追加ファイル、標準入力、設定などを URL の `#wb1=` 以降に圧縮して埋め込みます。実行結果は含まれません。**共有内容は暗号化されないため、秘密情報は入力しないでください。**
 
-xyzzy: https://gist.github.com/kikairoya/7544234
+## 配布物とコード補完
 
-## License
+| 配布物 | 用途 |
+|---|---|
+| GitHub Pages | ブラウザで実行・共有。対応環境では coi-serviceworker でクロスオリジン分離を有効にし、clangd を IndexedDB にキャッシュ |
+| wandbox-lite.html | ファイルを直接開いて実行。clangd なし |
+| wandbox-full.html | clangd 内蔵。直接開いて実行可能。補完にはクロスオリジン分離と共有メモリが必要 |
 
-Boost Software License 1.0
+[開発者ガイド](docs/development.md)
 
-## FAQ
+## ライセンス
 
-### コンパイラを追加して欲しい場合はどうすればいいですか？
-
-[wandbox-builder](https://github.com/melpon/wandbox-builder) に Pull Request を送ってください。
-
-### Wandbox に機能を追加して欲しい場合はどうすればいいですか？
-
-このリポジトリに Pull Request を送ってください。
-
-### wandbox.org が落ちたんだけどどこに連絡すればいいですか？
-
-[@melponn](https://twitter.com/melponn) にリプライしてください。
-
-### 脆弱性を見つけたんだけどどこに連絡すればいいですか？
-
-[@melpon](https://github.com/melpon) のプロフィールから辿れるメールアドレスに連絡してください。
-
-### 講義や商業で wandbox.org を利用していいですか？
-
-利用していいです。ただし、同一 IP からのアクセスにはいくつか制限があるので、そこに引っかからないように気を付けてください。
-
-### SLA はありますか？
-
-ありません。
-
-### 自前で Wandbox を構築したいのでサポートしてもらえませんか？
-
-頑張って下さい。
-
-### 寄付は受け付けていますか？
-
-現在は受け付けていません。
-どこかのタイミングで GitHub Sponsors を試してみる予定です。
+本家 Wandbox と、この fork で独自に追加・改造した部分は [Boost Software License 1.0（BSL-1.0）](LICENSE) で配布します。第三者のコード、ライブラリ、フォント、埋め込みデータには、それぞれのライセンスが適用されます。

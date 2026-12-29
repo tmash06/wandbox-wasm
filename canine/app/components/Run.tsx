@@ -1,3 +1,4 @@
+import {stopCompile} from "~/utils/compile";
 import React, { useCallback, useEffect } from "react";
 import { useSelector } from "react-redux";
 import Button from "react-bootstrap/Button";
@@ -180,14 +181,10 @@ const Run: React.FC<RunProps> = (props): React.ReactElement => {
       }
     >
       <Button
-        style={{
-          minWidth: 144,
-          visibility: running ? "hidden" : "visible",
-        }}
-        onClick={onRun}
+        onClick={running ? stopCompile : onRun}
         variant="primary"
       >
-        {t("run.run")}
+        {running ? "停止" : t("run.run")}
       </Button>
     </OverlayTrigger>
   );

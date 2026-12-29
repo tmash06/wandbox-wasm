@@ -1,3 +1,5 @@
+import {LocalShare} from "./LocalShare";
+import type {readLink} from "~/utils/fragment";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { useLoaderData, useParams } from "@remix-run/react";
@@ -6,7 +8,6 @@ import { CompilerList } from "~/hooks/compilerList";
 import { PermlinkData } from "~/hooks/permlink";
 import { Header } from "~/components/Header";
 import { Compiler } from "~/components/Compiler";
-import { Permlink } from "~/components/Permlink";
 import { Editor } from "~/components/Editor";
 import { Command } from "~/components/Command";
 import { Result } from "~/components/Result";
@@ -49,6 +50,7 @@ const Wandbox: React.FC = (): React.ReactElement | null => {
     hpplib: MergedHppInfo[],
   } = useLoaderData<WandboxLoaderData>();
 
+  const {shared} = useLoaderData() as {shared:Awaited<ReturnType<typeof readLink>>};
   const [localStorageChanged, setLocalStorageChanged] = useState(false);
 
   const dispatch = useAppDispatch();
@@ -138,7 +140,9 @@ const Wandbox: React.FC = (): React.ReactElement | null => {
     const [history, storageExists] = loadHistory();
     dispatch(actions.initHistory({ history, storageExists }));
     // permlink 経由でない場合、クイックセーブした情報を読み込む
-    if (permlinkId === undefined) {
+    if (shared && shared !== "invalid") {
+      dispatch(actions.loadQuickSave(shared));
+    } else if (permlinkId === undefined) {
       const qss = history.quickSaves;
       if (qss.length !== 0) {
         dispatch(actions.loadQuickSave(qss[qss.length - 1]));
@@ -195,7 +199,7 @@ const Wandbox: React.FC = (): React.ReactElement | null => {
   ]);
   useEffect(() => {
     // 共有画面では保存しない
-    if (permlinkId !== undefined) {
+    if (permlinkId !== undefined || (shared && shared !== "invalid")) {
       return;
     }
     if (!editorChanged) {
@@ -245,7 +249,7 @@ const Wandbox: React.FC = (): React.ReactElement | null => {
     document.title =
       (language.length === 0 ? "" : `[${language}] `) +
       (docTitle.length === 0 ? "" : `${docTitle} - `) +
-      "Wandbox";
+      "Wandbox WASM";
   }, [currentLanguage, title, currentCompilerName]);
 
   const sidebarContent = <SidebarBase compilerList={compilerList} />;
@@ -254,6 +258,7 @@ const Wandbox: React.FC = (): React.ReactElement | null => {
     <div id="wb-main" className="d-flex flex-column">
       <UpdateBreakpoint />
       <Header />
+
       <Sidebar
         open={sidebarState !== "none"}
         docked={sidebarLocked}
@@ -297,13 +302,16 @@ const Wandbox: React.FC = (): React.ReactElement | null => {
                 </>
               )}
           </div>
-          <div className="flex-grow-1 d-flex flex-column gap-8px mt-4px">
+          <div className="local-workspace flex-grow-1 d-flex flex-column gap-8px mt-4px">
             <div className="d-none d-md-flex gap-16px">
               <Title permlinkData={permlinkData} />
               {permlinkData !== null && (
                 <Author permlinkData={permlinkData} author={author} />
               )}
             </div>
+            {shared && <div role="status" className="px-16px py-2 bg-light rounded small">
+        {shared==="invalid" ? "共有リンクを復元できません。URL が完全か確認してください。" : "共有コードを開きました。内容を確認してから実行してください。変更は再共有で保存できます。"}
+      </div>}
             <Editor compilerList={compilerList} permlinkData={permlinkData} />
             {(currentCompilerName !== "" || permlinkData !== null) && (
               <>
@@ -311,15 +319,15 @@ const Wandbox: React.FC = (): React.ReactElement | null => {
                   compilerList={compilerList}
                   permlinkData={permlinkData}
                 />
-                <div className="d-flex gap-8px">
-                  <Run
+                <div className="wb-local-actions d-flex flex-wrap align-items-center gap-8px">
+                  <div className="wb-action-pair">
+                    <Run
                     compilerList={compilerList}
                     permlinkData={permlinkData}
                   />
-                  <Permlink
-                    compilerList={compilerList}
-                    permlinkData={permlinkData}
-                  />
+                    <LocalShare />
+                  </div>
+                  <span className="align-self-center text-muted">Clang 22 · ブラウザ内で実行</span>
                 </div>
               </>
             )}

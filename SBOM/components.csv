@@ -1,0 +1,118 @@
+﻿ソフトウェア,バージョン・コミット,ライセンス,対象,用途,出典,注記
+Wandbox / canine,6fca5df2a1939b4ba95ce42d1e9dcf42a994c770,BSL-1.0,共通,UI,https://github.com/melpon/wandbox/tree/6fca5df2a1939b4ba95ce42d1e9dcf42a994c770,本家および本 fork 独自の改造部分は BSL-1.0。第三者部分は各ライセンスに従う。
+react-sidebar,不明,MIT,共通,移植,https://github.com/balloob/react-sidebar,関数コンポーネントに改変
+codemirror-languageserver,0e3d9343c1ffb073ea9c035dc6bc23999d9478fa,BSD-3-Clause,共通,改変・参照,https://github.com/FurqanSoftware/codemirror-languageserver/blob/0e3d9343c1ffb073ea9c035dc6bc23999d9478fa/src/index.ts,app/clangd/codemirror-languageserver.ts
+clangd-in-browser,f4ad53f8d6cb8781417c26106290eaa8a619876b,MIT,フルのみ,改変・参照,https://github.com/guyutongxue/clangd-in-browser/blob/f4ad53f8d6cb8781417c26106290eaa8a619876b/src/main.worker.ts,app/clangd/main.worker.ts
+codemirror-mode-elixir,738f9e69d59110a0d027f96a42bd3777a34053e4,MIT,共通,改変・参照,https://github.com/ianwalter/codemirror-mode-elixir/blob/738f9e69d59110a0d027f96a42bd3777a34053e4/index.js,app/utils/mode-elixir.ts
+pony-playground,8a242a799adc3925ed303cdc6648ed47c806136c,MIT,共通,改変・参照,https://github.com/ponylang/pony-playground/blob/8a242a799adc3925ed303cdc6648ed47c806136c/static/mode-pony.js,app/utils/mode-pony.ts
+vscode-zig,ac25b33a6b3cfd60efbdd6e01459c22e79902af8,MIT,共通,改変・参照,https://github.com/ziglang/vscode-zig/blob/ac25b33a6b3cfd60efbdd6e01459c22e79902af8/syntaxes/zig.tmLanguage.json,app/utils/mode-zig.ts
+@yowasp/clang,22.0.0-git20695-13,NOASSERTION,共通,コンパイル,https://codeberg.org/YoWASP/clang/src/commit/36ccffbca647c590fe607a5221cfd8a9b0127aa4,Apache-2.0（LICENSE.txt・README）と ISC（npm）の表記不一致。両方の文面を収録。選択許諾は未確認。
+@yowasp/runtime,11.0.67,ISC,共通,コンパイル,https://github.com/YoWASP/runtime,同梱 JS と開発依存の固定版から特定
+nanotar,不明,MIT,共通,コンパイル,https://github.com/unjs/nanotar,同梱 JS にモジュール名あり
+@bjorn3/browser_wasi_shim,0.4.2,MIT OR Apache-2.0,共通,WASI 実行,https://github.com/bjorn3/browser_wasi_shim,
+LLVM / Clang / LLD,22.1.6,Apache-2.0 WITH LLVM-exception,共通,コンパイル,https://codeberg.org/YoWASP/llvm-project/src/commit/a8982d303c49a9e9f0ec66fd2ab6de2180f58ccc,WASM 内の版とコミットが YoWASP の参照先と一致。
+libc++,22.1.6,Apache-2.0 WITH LLVM-exception,共通,標準ライブラリ,https://codeberg.org/YoWASP/llvm-project/src/commit/a8982d303c49a9e9f0ec66fd2ab6de2180f58ccc/libcxx,YoWASP のビルド定義による推定。libc++abi を含む。
+wasi-libc,2fc32bc81b9f07f8d9525edea59bfbaf760c06d6,NOASSERTION,共通,コンパイラ・実行用 SDK 32,https://github.com/WebAssembly/wasi-libc/blob/2fc32bc81b9f07f8d9525edea59bfbaf760c06d6/LICENSE,複合条件。Apache-2.0 WITH LLVM-exception / Apache-2.0 / MIT と下記の第三者条件。ビルド定義に基づく。
+wasi-libc,9e8c542319242a5e536e14e6046de5968d298038,NOASSERTION,フルのみ,補完用 SDK 22,https://github.com/WebAssembly/wasi-libc/blob/9e8c542319242a5e536e14e6046de5968d298038/LICENSE,複合条件。Apache-2.0 WITH LLVM-exception / Apache-2.0 / MIT と下記の第三者条件。ビルド定義に基づく。
+musl,2fc32bc81b9f07f8d9525edea59bfbaf760c06d6,MIT,共通,wasi-libc 由来,https://github.com/WebAssembly/wasi-libc/blob/2fc32bc81b9f07f8d9525edea59bfbaf760c06d6/libc-top-half/musl/COPYRIGHT,SDK 32 の参照版。リンク有無を問わず原文を収録。musl-fts 以外は SDK 22 側の表示も共通。
+cloudlibc,2fc32bc81b9f07f8d9525edea59bfbaf760c06d6,BSD-2-Clause,共通,wasi-libc 由来,https://github.com/WebAssembly/wasi-libc/blob/2fc32bc81b9f07f8d9525edea59bfbaf760c06d6/libc-bottom-half/cloudlibc/LICENSE,SDK 32 の参照版。リンク有無を問わず原文を収録。musl-fts 以外は SDK 22 側の表示も共通。
+musl-fts,2fc32bc81b9f07f8d9525edea59bfbaf760c06d6,BSD-3-Clause,共通,wasi-libc 由来,https://github.com/WebAssembly/wasi-libc/blob/2fc32bc81b9f07f8d9525edea59bfbaf760c06d6/fts/musl-fts/COPYING,SDK 32 の参照版。リンク有無を問わず原文を収録。musl-fts 以外は SDK 22 側の表示も共通。
+emmalloc,2fc32bc81b9f07f8d9525edea59bfbaf760c06d6,MIT,共通,wasi-libc 由来,https://github.com/WebAssembly/wasi-libc/blob/2fc32bc81b9f07f8d9525edea59bfbaf760c06d6/emmalloc/emmalloc.c,SDK 32 の参照版。リンク有無を問わず原文を収録。musl-fts 以外は SDK 22 側の表示も共通。
+dlmalloc,2fc32bc81b9f07f8d9525edea59bfbaf760c06d6,CC0-1.0,共通,wasi-libc 由来,https://github.com/WebAssembly/wasi-libc/blob/2fc32bc81b9f07f8d9525edea59bfbaf760c06d6/dlmalloc/src/malloc.c,SDK 32 の参照版。リンク有無を問わず原文を収録。musl-fts 以外は SDK 22 側の表示も共通。
+phnt (CURDIR),不明,CC-BY-4.0,フルのみ,補完ヘッダー,https://github.com/winsiderss/phnt/blob/2294765456d23f4b16438ccb501570449e2f93d3/ntrtl.h#L2596-L2600,Process Hacker project。clangd.wasm の出典表示と一致する旧版を参照。
+clangd,18.1.2,Apache-2.0 WITH LLVM-exception,フルのみ,補完,https://github.com/llvm/llvm-project/tree/llvmorg-18.1.2/clang-tools-extra/clangd,バイナリ内 Clang 版とビルド手順から推定。Wandbox 配布版
+Emscripten runtime,3.1.52,MIT OR NCSA,フルのみ,補完,https://github.com/emscripten-core/emscripten,ビルド手順から推定
+Boost,1.87.0,BSL-1.0,フルのみ,補完ヘッダー,https://github.com/boostorg/boost,バイナリの版マクロとビルド手順
+CLI11,2.5.0,BSD-3-Clause,フルのみ,補完ヘッダー,https://github.com/CLIUtils/CLI11,clangd.wasm 内の hpplib。
+NumCpp,不明,MIT,フルのみ,補完ヘッダー,https://github.com/dpilger26/NumCpp,clangd.wasm 内の hpplib。
+csv-parser,2.3.0,MIT,フルのみ,補完ヘッダー,https://github.com/vincentlaucsb/csv-parser,clangd.wasm 内の hpplib。
+cxxopts,3.2.0,MIT,フルのみ,補完ヘッダー,https://github.com/jarro2783/cxxopts,clangd.wasm 内の hpplib。
+fmt,11.1.4,MIT,フルのみ,補完ヘッダー,https://github.com/fmtlib/fmt,clangd.wasm 内の hpplib。例外条項あり
+gsl-lite,不明,MIT,フルのみ,補完ヘッダー,https://github.com/gsl-lite/gsl-lite,clangd.wasm 内の hpplib。
+nanobench,4.3.11,MIT,フルのみ,補完ヘッダー,https://github.com/martinus/nanobench,clangd.wasm 内の hpplib。
+nlohmann-json,3.11.3,MIT,フルのみ,補完ヘッダー,https://github.com/nlohmann/json,clangd.wasm 内の hpplib。
+picojson,不明,BSD-2-Clause,フルのみ,補完ヘッダー,https://github.com/kazuho/picojson,clangd.wasm 内の hpplib。
+rapidcsv,8.84,BSD-3-Clause,フルのみ,補完ヘッダー,https://github.com/d99kris/rapidcsv,clangd.wasm 内の hpplib。
+rapidjson,1.1.0,MIT,フルのみ,補完ヘッダー,https://github.com/Tencent/rapidjson,clangd.wasm 内の hpplib。一部に別条件あり。原文参照
+spdlog,1.15.1,MIT,フルのみ,補完ヘッダー,https://github.com/gabime/spdlog,clangd.wasm 内の hpplib。
+tomlplusplus,不明,MIT,フルのみ,補完ヘッダー,https://github.com/marzer/tomlplusplus,clangd.wasm 内の hpplib。
+toml11,不明,MIT,フルのみ,補完ヘッダー,https://github.com/ToruNiina/toml11,clangd.wasm 内の hpplib。
+expected-lite,不明,BSL-1.0,フルのみ,補完ヘッダー,https://github.com/martinmoene/expected-lite,clangd.wasm 内の hpplib。
+ut,不明,BSL-1.0,フルのみ,補完ヘッダー,https://github.com/boost-ext/ut,clangd.wasm 内の hpplib。Boost.UT
+fmt (spdlog bundled),11.1.3,MIT,フルのみ,補完ヘッダー,https://github.com/fmtlib/fmt,fmt の例外条項参照
+@babel/runtime,7.26.9,MIT,共通,npm,https://www.npmjs.com/package/@babel/runtime/v/7.26.9,
+@codemirror/autocomplete,6.18.6,MIT,共通,npm,https://www.npmjs.com/package/@codemirror/autocomplete/v/6.18.6,
+@codemirror/commands,6.8.0,MIT,共通,npm,https://www.npmjs.com/package/@codemirror/commands/v/6.8.0,
+@codemirror/lang-cpp,6.0.2,MIT,共通,npm,https://www.npmjs.com/package/@codemirror/lang-cpp/v/6.0.2,
+@codemirror/lang-css,6.3.1,MIT,共通,npm,https://www.npmjs.com/package/@codemirror/lang-css/v/6.3.1,
+@codemirror/lang-html,6.4.9,MIT,共通,npm,https://www.npmjs.com/package/@codemirror/lang-html/v/6.4.9,
+@codemirror/lang-java,6.0.1,MIT,共通,npm,https://www.npmjs.com/package/@codemirror/lang-java/v/6.0.1,
+@codemirror/lang-javascript,6.2.3,MIT,共通,npm,https://www.npmjs.com/package/@codemirror/lang-javascript/v/6.2.3,
+@codemirror/lang-php,6.0.1,MIT,共通,npm,https://www.npmjs.com/package/@codemirror/lang-php/v/6.0.1,
+@codemirror/lang-python,6.1.7,MIT,共通,npm,https://www.npmjs.com/package/@codemirror/lang-python/v/6.1.7,
+@codemirror/lang-rust,6.0.1,MIT,共通,npm,https://www.npmjs.com/package/@codemirror/lang-rust/v/6.0.1,
+@codemirror/language,6.10.8,MIT,共通,npm,https://www.npmjs.com/package/@codemirror/language/v/6.10.8,
+@codemirror/legacy-modes,6.4.3,MIT,共通,npm,https://www.npmjs.com/package/@codemirror/legacy-modes/v/6.4.3,
+@codemirror/lint,6.8.4,MIT,共通,npm,https://www.npmjs.com/package/@codemirror/lint/v/6.8.4,
+@codemirror/search,6.5.9,MIT,共通,npm,https://www.npmjs.com/package/@codemirror/search/v/6.5.9,
+@codemirror/state,6.5.2,MIT,共通,npm,https://www.npmjs.com/package/@codemirror/state/v/6.5.2,
+@codemirror/view,6.36.3,MIT,共通,npm,https://www.npmjs.com/package/@codemirror/view/v/6.36.3,
+@lezer/common,1.2.3,MIT,共通,npm,https://www.npmjs.com/package/@lezer/common/v/1.2.3,
+@lezer/cpp,1.1.2,MIT,共通,npm,https://www.npmjs.com/package/@lezer/cpp/v/1.1.2,
+@lezer/css,1.1.10,MIT,共通,npm,https://www.npmjs.com/package/@lezer/css/v/1.1.10,
+@lezer/highlight,1.2.1,MIT,共通,npm,https://www.npmjs.com/package/@lezer/highlight/v/1.2.1,
+@lezer/html,1.3.10,MIT,共通,npm,https://www.npmjs.com/package/@lezer/html/v/1.3.10,
+@lezer/java,1.1.3,MIT,共通,npm,https://www.npmjs.com/package/@lezer/java/v/1.1.3,
+@lezer/javascript,1.4.21,MIT,共通,npm,https://www.npmjs.com/package/@lezer/javascript/v/1.4.21,
+@lezer/lr,1.4.2,MIT,共通,npm,https://www.npmjs.com/package/@lezer/lr/v/1.4.2,
+@lezer/php,1.0.2,MIT,共通,npm,https://www.npmjs.com/package/@lezer/php/v/1.0.2,
+@lezer/python,1.1.15,MIT,共通,npm,https://www.npmjs.com/package/@lezer/python/v/1.1.15,
+@lezer/rust,1.0.2,MIT,共通,npm,https://www.npmjs.com/package/@lezer/rust/v/1.0.2,
+@marijn/find-cluster-break,1.0.2,MIT,共通,npm,https://www.npmjs.com/package/@marijn/find-cluster-break/v/1.0.2,
+@popperjs/core,2.11.8,MIT,共通,npm,https://www.npmjs.com/package/@popperjs/core/v/2.11.8,
+@react-aria/ssr,3.9.7,Apache-2.0,共通,npm,https://www.npmjs.com/package/@react-aria/ssr/v/3.9.7,
+@reduxjs/toolkit,2.5.1,MIT,共通,npm,https://www.npmjs.com/package/@reduxjs/toolkit/v/2.5.1,
+@remix-run/react,2.15.3,MIT,共通,npm,https://www.npmjs.com/package/@remix-run/react/v/2.15.3,
+@remix-run/router,1.22.0,MIT,共通,npm,https://www.npmjs.com/package/@remix-run/router/v/1.22.0,
+@replit/codemirror-vim,6.2.1,MIT,共通,npm,https://www.npmjs.com/package/@replit/codemirror-vim/v/6.2.1,
+@restart/hooks,0.4.16,MIT,共通,npm,https://www.npmjs.com/package/@restart/hooks/v/0.4.16,
+@restart/ui,1.9.4,MIT,共通,npm,https://www.npmjs.com/package/@restart/ui/v/1.9.4,
+@restart/hooks,0.5.1,MIT,共通,npm,https://www.npmjs.com/package/@restart/hooks/v/0.5.1,
+uncontrollable,8.0.4,MIT,共通,npm,https://www.npmjs.com/package/uncontrollable/v/8.0.4,
+@vscode/codicons,0.0.36,CC-BY-4.0 AND MIT,共通,npm,https://www.npmjs.com/package/@vscode/codicons/v/0.0.36,アイコンは CC BY 4.0、コードは MIT。Microsoft / contributors、フォントを埋め込み。https://github.com/microsoft/vscode-codicons
+ansi_up,6.0.2,MIT,共通,npm,https://www.npmjs.com/package/ansi_up/v/6.0.2,
+bootstrap,5.3.3,MIT,共通,npm,https://www.npmjs.com/package/bootstrap/v/5.3.3,生成 CSS またはランタイム断片
+classnames,2.5.1,MIT,共通,npm,https://www.npmjs.com/package/classnames/v/2.5.1,
+crelt,1.0.6,MIT,共通,npm,https://www.npmjs.com/package/crelt/v/1.0.6,
+date-fns,4.1.0,MIT,共通,npm,https://www.npmjs.com/package/date-fns/v/4.1.0,
+dequal,2.0.3,MIT,共通,npm,https://www.npmjs.com/package/dequal/v/2.0.3,
+dom-helpers,5.2.1,MIT,共通,npm,https://www.npmjs.com/package/dom-helpers/v/5.2.1,
+html-parse-stringify,3.0.1,MIT,共通,npm,https://www.npmjs.com/package/html-parse-stringify/v/3.0.1,原文は上流の現行参考版
+i18next,23.16.8,MIT,共通,npm,https://www.npmjs.com/package/i18next/v/23.16.8,
+immer,10.1.1,MIT,共通,npm,https://www.npmjs.com/package/immer/v/10.1.1,
+prop-types,15.8.1,MIT,共通,npm,https://www.npmjs.com/package/prop-types/v/15.8.1,
+react,18.3.1,MIT,共通,npm,https://www.npmjs.com/package/react/v/18.3.1,
+react-bootstrap,2.10.9,MIT,共通,npm,https://www.npmjs.com/package/react-bootstrap/v/2.10.9,
+react-bootstrap-icons,1.11.5,MIT,共通,npm,https://www.npmjs.com/package/react-bootstrap-icons/v/1.11.5,
+react-dom,18.3.1,MIT,共通,npm,https://www.npmjs.com/package/react-dom/v/18.3.1,
+react-i18next,15.4.1,MIT,共通,npm,https://www.npmjs.com/package/react-i18next/v/15.4.1,
+react-redux,9.2.0,MIT,共通,npm,https://www.npmjs.com/package/react-redux/v/9.2.0,
+react-router,6.29.0,MIT,共通,npm,https://www.npmjs.com/package/react-router/v/6.29.0,
+react-router-dom,6.29.0,MIT,共通,npm,https://www.npmjs.com/package/react-router-dom/v/6.29.0,
+react-transition-group,4.4.5,BSD-3-Clause,共通,npm,https://www.npmjs.com/package/react-transition-group/v/4.4.5,
+redux,5.0.1,MIT,共通,npm,https://www.npmjs.com/package/redux/v/5.0.1,
+redux-thunk,3.1.0,MIT,共通,npm,https://www.npmjs.com/package/redux-thunk/v/3.1.0,
+reselect,5.1.1,MIT,共通,npm,https://www.npmjs.com/package/reselect/v/5.1.1,
+scheduler,0.23.2,MIT,共通,npm,https://www.npmjs.com/package/scheduler/v/0.23.2,
+style-mod,4.1.2,MIT,共通,npm,https://www.npmjs.com/package/style-mod/v/4.1.2,
+tailwindcss,3.4.17,MIT,共通,npm,https://www.npmjs.com/package/tailwindcss/v/3.4.17,生成 CSS またはランタイム断片
+uncontrollable,7.2.1,MIT,共通,npm,https://www.npmjs.com/package/uncontrollable/v/7.2.1,
+use-sync-external-store,1.4.0,MIT,共通,npm,https://www.npmjs.com/package/use-sync-external-store/v/1.4.0,
+vite,5.4.14,MIT,共通,npm,https://www.npmjs.com/package/vite/v/5.4.14,生成 CSS またはランタイム断片
+void-elements,3.1.0,MIT,共通,npm,https://www.npmjs.com/package/void-elements/v/3.1.0,
+vscode-jsonrpc,8.2.1,MIT,フルのみ,npm,https://www.npmjs.com/package/vscode-jsonrpc/v/8.2.1,
+vscode-languageserver-protocol,3.17.5,MIT,共通,npm,https://www.npmjs.com/package/vscode-languageserver-protocol/v/3.17.5,
+vscode-jsonrpc,8.2.0,MIT,共通,npm,https://www.npmjs.com/package/vscode-jsonrpc/v/8.2.0,
+vscode-languageserver-types,3.17.5,MIT,共通,npm,https://www.npmjs.com/package/vscode-languageserver-types/v/3.17.5,
+w3c-keyname,2.2.8,MIT,共通,npm,https://www.npmjs.com/package/w3c-keyname/v/2.2.8,
+warning,4.0.3,MIT,共通,npm,https://www.npmjs.com/package/warning/v/4.0.3,

@@ -37,7 +37,7 @@ const Header: React.FC<HeaderProps> = (): React.ReactElement => {
       style={{ padding: "5px 16px", zIndex: 10 }}
       expand="md"
     >
-      <Navbar.Brand href="/">Wandbox</Navbar.Brand>
+      <Navbar.Brand href="/">Wandbox WASM</Navbar.Brand>
       {/* スマホ表示用 */}
       <Nav className="d-flex d-md-none flex-row gap-8px gap-md-0px">
         <Nav.Link
@@ -122,29 +122,7 @@ const Header: React.FC<HeaderProps> = (): React.ReactElement => {
           >
             {t("header.github")}
           </Nav.Link>
-          {githubUser === null ? (
-            <Nav.Link
-              href={`https://github.com/login/oauth/authorize?client_id=${env.WANDBOX_GITHUB_CLIENT_ID}`}
-            >
-              {t("header.login")}
-            </Nav.Link>
-          ) : (
-            <NavDropdown
-              className="wb-nav-icondropdown"
-              title={
-                <img
-                  src={githubUser.avatar_url}
-                  alt="GitHub User Avatar"
-                  style={{ width: 24, height: 24, borderRadius: 12 }}
-                />
-              }
-              align="end"
-            >
-              <NavDropdown.Item href="/logout">
-                {t("header.logout")}
-              </NavDropdown.Item>
-            </NavDropdown>
-          )}
+
         </Nav>
       </Navbar.Collapse>
     </Navbar>

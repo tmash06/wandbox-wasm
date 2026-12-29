@@ -9,3 +9,6 @@ node_modules
 
 /public/static/wasm
 /public-r2/
+
+/dist/
+/public/vendor/

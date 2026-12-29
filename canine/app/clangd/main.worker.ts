@@ -49,7 +49,7 @@ self.onmessage = (ev: MessageEvent) => {
 function write_compiler_arguments(clangd, workspace_path: string, compiler_arguments: string[]) {
   const flags = [
     ...compiler_arguments,
-    "--target=wasm32-wasi-thread",
+    "--target=wasm32-wasi-threads",
     "-isystem/usr/include/c++/v1",
     "-isystem/usr/include/wasm32-wasi-threads/c++/v1",
     "-isystem/usr/include",
@@ -82,7 +82,7 @@ async function start(workspace_path: string, compiler_arguments: string[]): Prom
       const chunks: Uint8Array[] = [];
       const wasmSize = __WASM_SIZE__;
       for (const wasmUrl of wasmUrls) {
-        const wasmResponse = await fetch(wasmUrl, { headers: { "Accept-Encoding": "gzip" } });
+        const wasmResponse = await fetch(wasmUrl);
         if (wasmResponse.status.toString()[0] !== "2") {
           throw new Error(`Failed to fetch ${wasmUrl}`);
         }

@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { useSelector } from "react-redux";
 
-import { reduceCompileOptions } from "~/utils/reduceCompileOptions";
+import { localFlags } from "~/utils/localOptions";
 import { optionsToSwitch } from "~/utils/optionsToSwitch";
 import type { CompilerList, CompilerInfo } from "~/hooks/compilerList";
 import type { PermlinkData } from "~/hooks/permlink";
@@ -54,31 +54,10 @@ const Command: React.FC<CommandProps> = (props): React.ReactElement => {
     }
 
     const command = info.displayCompileCommand;
-    const options = reduceCompileOptions<string[]>(
-      permlinkData === null
-        ? currentSwitches
-        : optionsToSwitch(permlinkData.parameter.options, info),
-      info,
-      [],
-      (sw, state): string[] => [...state, sw.displayFlags],
-      (sw, value, state): string[] => {
-        const opt = sw.options.find((opt): boolean => opt.name === value);
-        if (opt === undefined) {
-          throw "something wrong";
-        }
-        return [...state, opt.displayFlags];
-      }
-    );
-    const rawOptions = rawToOptions(
-      permlinkData === null
-        ? info.compilerOptionRaw
-          ? compilerOptionRaw
-          : runtimeOptionRaw
-        : info.compilerOptionRaw
-          ? permlinkData.parameter.compilerOptionRaw
-          : permlinkData.parameter.runtimeOptionRaw
-    );
-    return `$ ${command} ${options.join(" ")} ${rawOptions}`;
+    const switches = permlinkData ? optionsToSwitch(permlinkData.parameter.options, info) : currentSwitches;
+    const flags = localFlags(switches, permlinkData?.parameter.compilerOptionRaw ?? compilerOptionRaw);
+    const args = rawToOptions(permlinkData?.parameter.runtimeOptionRaw ?? runtimeOptionRaw);
+    return ["$", command, ...flags, "&& main.wasm", args].filter(Boolean).join(" ");
   }, [
     currentCompilerName,
     currentSwitches,

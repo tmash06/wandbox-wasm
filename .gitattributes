@@ -1,0 +1,3 @@
+# Preserve upstream notices and the exported CSV files byte for byte.
+SBOM/*.csv -text whitespace=cr-at-eol
+SBOM/THIRD-PARTY-NOTICES.txt -text -whitespace

@@ -1,3 +1,4 @@
+import { ClangdWorker } from "./Editor/ClangdWorker";
 import React, { useCallback, useEffect, useMemo } from "react";
 import { useSelector } from "react-redux";
 import { Button } from "react-bootstrap";
@@ -16,7 +17,6 @@ import { CodeEditor } from "./Editor/CodeEditor";
 import { EditorTabs } from "./Editor/EditorTabs";
 import type { CodeMirror6Option } from "./CodeMirror6";
 import { CodeMirror6 } from "./CodeMirror6";
-import { ClangdWorker } from "./Editor/ClangdWorker";
 
 export interface EditorProps {
   compilerList: CompilerList;
@@ -132,8 +132,9 @@ const Editor: React.FC<EditorProps> = (props) => {
   }, [mode, tabWidth, tabKey, permlinkData, ctrlEnter]);
 
   return (
+    <>
     <div
-      className={`${fixedHeight ? "wb-editor-fixedheight" : ""
+      className={`local-editors ${fixedHeight ? "wb-editor-fixedheight" : ""
         } d-flex flex-column flex-md-row gap-8px`}
     >
       <div className="d-flex flex-column flex-grow-1">
@@ -155,15 +156,8 @@ const Editor: React.FC<EditorProps> = (props) => {
             />
           );
         })}
-        <ClangdWorker
-          clangdWorker={clangdWorker}
-          clangdWorkerState={clangdWorkerState}
-          clangdWorkerStatus={clangdWorkerStatus}
-          clangdClient={clangdClient}
-          clangdServer={clangdServer}
-          currentSwitches={currentSwitches}
-        />
       </div>
+
       {!stdinOpened && (
         <Button
           variant="link"
@@ -202,6 +196,8 @@ const Editor: React.FC<EditorProps> = (props) => {
         </div>
       )}
     </div>
+      <ClangdWorker {...{clangdWorker, clangdWorkerState, clangdWorkerStatus, clangdClient, clangdServer, currentSwitches}} />
+    </>
   );
 };
 

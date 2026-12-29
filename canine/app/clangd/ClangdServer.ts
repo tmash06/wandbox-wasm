@@ -13,6 +13,8 @@ export class ClangdServer {
       type: 'module',
       name: 'Clangd Worker',
     });
+    this.worker = worker;
+    worker.onerror = e => this.onError(e.message);
     const runtimeListener = (e: MessageEvent) => {
       switch (e.data.type) {
         case "change-compiler-arguments-done":

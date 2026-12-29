@@ -114,7 +114,6 @@ const CodeEditor: React.FC<CodeEditorProps> = (props): React.ReactElement => {
       client: clangdClient,
       documentUri: "file:///home/web_user/" + (source.filename || "main.cpp"),
       languageId: "cpp",
-      allowHTMLContent: true,
     })
     setLanguageServer(lsp);
   }, [resolvedLanguage, clangdClient, source.filename]);

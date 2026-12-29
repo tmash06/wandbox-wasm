@@ -176,8 +176,8 @@ const WANDBOX_MAX_QUICKSAVE_COUNT = 5;
 const WANDBOX_MAX_HISTORY_COUNT = 50;
 
 const initialState = {
-  currentLanguage: "",
-  currentCompilerName: "",
+  currentLanguage: "C++",
+  currentCompilerName: "clang-wasm",
   currentSwitches: {} as { [name: string]: string | boolean },
   compilerOptionRaw: "",
   runtimeOptionRaw: "",
@@ -199,13 +199,13 @@ const initialState = {
     {
       id: "wandbox-editor-main",
       filename: null,
-      text: "",
+      text: "#include <iostream>\n\nint main() {\n    int n;\n    if (std::cin >> n) {\n        std::cout << n << \" \u00d7 2 = \" << n * 2 << std::endl;\n    }\n}\n",
     },
   ] as EditorSourceData[],
   views: {} as { [id: string]: EditorView | undefined },
-  stdin: "" as string,
+  stdin: "21" as string,
   stdinView: undefined as EditorView | undefined,
-  stdinOpened: false,
+  stdinOpened: true,
   editorSettings: {
     mode: undefined,
     tabKey: "4",
@@ -599,7 +599,16 @@ export const wandboxSlice = createSlice({
       const x = action.payload;
       state.currentLanguage = x.currentLanguage;
       state.currentCompilerName = x.currentCompilerName;
-      state.currentSwitches = x.currentSwitches;
+      state.currentSwitches = {...x.currentSwitches};
+      const sw = state.currentSwitches;
+      if (typeof sw.standard === "string") {
+        sw["std-cxx"] = sw.standard.replace("++20","++2a").replace("++23","++2b");
+        delete sw.standard;
+      }
+      if ("-Wall" in sw) {
+        sw.warning = sw["-Wall"];
+        delete sw["-Wall"];
+      }
       state.compilerOptionRaw = x.compilerOptionRaw;
       state.runtimeOptionRaw = x.runtimeOptionRaw;
       state.currentTab = x.currentTab;

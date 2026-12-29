@@ -1,0 +1,141 @@
+{
+  "name": "clang-wasm",
+  "language": "C++",
+  "display-name": "Clang WASM",
+  "version": "22",
+  "templates": [
+    "clang"
+  ],
+  "switches": [
+    {
+      "type": "single",
+      "name": "warning",
+      "display-name": "Warnings",
+      "display-flags": "-Wall -Wextra",
+      "default": true
+    },
+    {
+      "type": "single",
+      "name": "optimize",
+      "display-name": "Optimization",
+      "display-flags": "-O2 -fno-exceptions",
+      "default": false
+    },
+    {
+      "type": "single",
+      "name": "cpp-verbose",
+      "display-name": "Verbose",
+      "display-flags": "-v",
+      "default": false
+    },
+    {
+      "type": "select",
+      "name": "boost-clang-head",
+      "options": [
+        {
+          "name": "boost-nothing-clang-head",
+          "display-flags": "",
+          "display-name": "Don't Use Boost"
+        }
+      ],
+      "default": "boost-nothing-clang-head"
+    },
+    {
+      "type": "select",
+      "name": "std-cxx",
+      "options": [
+        {
+          "name": "std-c++-default",
+          "display-flags": "",
+          "display-name": "Compiler Default"
+        },
+        {
+          "name": "c++98",
+          "display-flags": "-std=c++98",
+          "display-name": "C++03"
+        },
+        {
+          "name": "gnu++98",
+          "display-flags": "-std=gnu++98",
+          "display-name": "C++03(GNU)"
+        },
+        {
+          "name": "c++11",
+          "display-flags": "-std=c++11",
+          "display-name": "C++11"
+        },
+        {
+          "name": "gnu++11",
+          "display-flags": "-std=gnu++11",
+          "display-name": "C++11(GNU)"
+        },
+        {
+          "name": "c++14",
+          "display-flags": "-std=c++14",
+          "display-name": "C++14"
+        },
+        {
+          "name": "gnu++14",
+          "display-flags": "-std=gnu++14",
+          "display-name": "C++14(GNU)"
+        },
+        {
+          "name": "c++17",
+          "display-flags": "-std=c++17",
+          "display-name": "C++17"
+        },
+        {
+          "name": "gnu++17",
+          "display-flags": "-std=gnu++17",
+          "display-name": "C++17(GNU)"
+        },
+        {
+          "name": "c++2a",
+          "display-flags": "-std=c++2a",
+          "display-name": "C++2a"
+        },
+        {
+          "name": "gnu++2a",
+          "display-flags": "-std=gnu++2a",
+          "display-name": "C++2a(GNU)"
+        },
+        {
+          "name": "c++2b",
+          "display-flags": "-std=c++2b",
+          "display-name": "C++2b"
+        },
+        {
+          "name": "gnu++2b",
+          "display-flags": "-std=gnu++2b",
+          "display-name": "C++2b(GNU)"
+        }
+      ],
+      "default": "gnu++2b"
+    },
+    {
+      "type": "select",
+      "name": "cpp-pedantic",
+      "options": [
+        {
+          "name": "cpp-no-pedantic",
+          "display-flags": "",
+          "display-name": "no pedantic"
+        },
+        {
+          "name": "cpp-pedantic",
+          "display-flags": "-pedantic",
+          "display-name": "-pedantic"
+        },
+        {
+          "name": "cpp-pedantic-errors",
+          "display-flags": "-pedantic-errors",
+          "display-name": "-pedantic-errors"
+        }
+      ],
+      "default": "cpp-no-pedantic"
+    }
+  ],
+  "compiler-option-raw": true,
+  "runtime-option-raw": false,
+  "display-compile-command": "clang++ main.cpp -o main.wasm"
+}

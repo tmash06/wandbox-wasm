@@ -75,10 +75,6 @@ const LANGUAGE_MODE = [
     extensions: ["lua"],
   },
   {
-    language: "Nim",
-    extensions: ["nim"],
-  },
-  {
     language: "OCaml",
     extensions: ["ml"],
   },
@@ -242,8 +238,6 @@ export function importLanguage(language: Language): Promise<Extension | null> {
       return import("@codemirror/legacy-modes/mode/lua").then((x) =>
         StreamLanguage.define(x.lua)
       );
-    case "Nim":
-      return import("./mode-nim").then((x) => StreamLanguage.define(x.nim));
     case "OCaml":
       return import("@codemirror/legacy-modes/mode/mllike").then((x) =>
         StreamLanguage.define(x.oCaml)

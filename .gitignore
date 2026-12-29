@@ -14,3 +14,8 @@
 /build-clangd-wasm-build/
 *.swp
 *.sqlite
+
+/dist-github-pages/
+/wandbox*.html
+/release/
+.DS_Store

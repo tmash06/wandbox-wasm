@@ -1,6 +1,6 @@
+import { localFlags } from "./localOptions";
 import { EditorView } from "@codemirror/view";
 import { createSelector } from "@reduxjs/toolkit";
-import ndjsonStream from "can-ndjson-stream";
 import { useSelector } from "react-redux";
 
 import { getSourceText } from "~/features/actions";
@@ -121,32 +121,26 @@ export function compile(
     return;
   }
 
-  fetch(`/api/compile.ndjson`, {
-    method: "POST",
-    body: JSON.stringify(body),
-    mode: "cors",
-    headers: { "content-type": "application/json" },
-  })
-    .then((resp): ReadableStream => {
-      return ndjsonStream(resp.body);
-    })
-    .then((stream): void => {
-      const reader = stream.getReader();
-      const read = (
-        // eslint-disable-next-line @typescript-eslint/ban-types
-        read: Function,
-        result: ReadableStreamReadResult<AnyJson>
-      ): void => {
-        if (result.done) {
-          onComplete();
-          return;
-        }
-        onRead(result.value);
-        reader.read().then((result): void => read(read, result));
-      };
-      reader.read().then((result): void => read(read, result));
-    })
-    .catch((reason) => {
-      onError(reason);
-    });
+  stopCompile();
+  const worker = new Worker("/compile.js", {type:"module"});
+  let timer = window.setTimeout(() => finish("コンパイル時間超過"), 90000);
+  function finish(message?: string) {
+    clearTimeout(timer);
+    worker.terminate();
+    cancel = undefined;
+    if (message) onRead({type:"StdErr", data:message+"\n"});
+    onComplete();
+  }
+  cancel = () => finish("停止しました");
+  worker.onerror = e => finish(e.message || "Worker error");
+  worker.onmessage = ({data}) => {
+    if (data.running) {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => finish("実行時間超過（5秒）"),5000);
+    } else if (data.done) finish();
+    else onRead(data);
+  };
+  worker.postMessage({...body, flags: localFlags(state.currentSwitches, state.compilerOptionRaw)});
 }
+let cancel: (()=>void) | undefined;
+export function stopCompile() { cancel?.(); }
