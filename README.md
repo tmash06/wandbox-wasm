@@ -3,6 +3,8 @@
 WASM によってブラウザ単独で動作する Wandbox の実験的な実装です。\
 C++ のみ対応しています。
 
+[Wandbox WASM をブラウザで開く](https://tmash06.github.io/wandbox-wasm/)
+
 ## 本家 Wandbox との違い
 
 | 項目 | Wandbox WASM での対応 |
@@ -31,4 +33,4 @@ C++ のみ対応しています。
 
 ## ライセンス
 
-本家 Wandbox と、この fork で独自に追加・改造した部分は [Boost Software License 1.0（BSL-1.0）](LICENSE) で配布します。第三者のコード、ライブラリ、フォント、埋め込みデータには、それぞれのライセンスが適用されます。
+この fork で独自に追加・改造した部分は [Boost Software License 1.0（BSL-1.0）](LICENSE) で配布します。本家 Wandbox をはじめとする第三者のコード、ライブラリ、フォント、埋め込みデータには、それぞれのライセンスが適用されます。
