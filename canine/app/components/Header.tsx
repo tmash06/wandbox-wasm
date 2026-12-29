@@ -118,7 +118,7 @@ const Header: React.FC<HeaderProps> = (): React.ReactElement => {
           <Nav.Link
             target="_blank"
             rel="noopener noreferrer"
-            href="https://github.com/melpon/wandbox"
+            href="https://github.com/tmash06/wandbox-wasm"
           >
             {t("header.github")}
           </Nav.Link>
